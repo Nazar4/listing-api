@@ -1,0 +1,62 @@
+{
+  "compilerOptions": {
+    // Type Checking
+    "strict": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noUncheckedIndexedAccess": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true,
+    "typeRoots": ["./src/types", "./node_modules/@types"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+    "target": "esnext",
+    "noUncheckedSideEffectImports": true,
+    "resolveJsonModule": true,
+    "resolvePackageJsonExports": true,
+    "resolvePackageJsonImports": true,
+
+    // Emit
+    "newLine": "lf",
+    "outDir": "./dist",
+    "preserveConstEnums": true,
+    "removeComments": true,
+    "sourceMap": true,
+    "stripInternal": false,
+    "declaration": true,
+    "declarationMap": true,
+    
+    // Interoperability
+    "isolatedModules": true, 
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "preserveSymlinks": true,
+
+    // Environment
+    "lib": ["ESNext"],
+    "moduleDetection": "auto",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+
+    // Projects
+    "incremental": true,
+
+    // Completeness
+    "skipLibCheck": true,
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "outDir", "test", "**/*spec.ts"]
+}

@@ -1,0 +1,47 @@
+services:
+  mysql:
+    image: ${MYSQL_IMAGE:-mysql:8.0}
+    container_name: listing-api_mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-listing}
+      MYSQL_USER: ${DB_USERNAME:-appuser}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-apppassword}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - ${DB_PORT:-3306}:3306
+    healthcheck:
+     test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-rootpassword}"]
+     interval: 5s
+     timeout: 5s
+     retries: 10
+     start_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: start_dev
+    container_name: listing-api_api
+    env_file:
+      - .env
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      DB_NAME: ${DB_NAME:-listing}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - ${APP_PORT:-3000}:3000
+    volumes:
+      - ./src:/application/src
+      - ./scripts:/application/scripts
+      - ./migrations:/application/migrations
+
+volumes:
+  mysql_data:

@@ -1,0 +1,62 @@
+{
+  "name": "listing-api",
+  "version": "1.0.0",
+  "description": "Microservice for listing statistics",
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.28.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/main.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "dev:debug": "tsx watch --inspect src/main.ts",
+    "start": "tsx src/main.ts",
+    "start:prod": "node dist/main.js",
+    "build": "tsc",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node scripts/migrate.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:Nazar4/listing-api.git"
+  },
+  "keywords": [
+    "nodejs",
+    "typescript",
+    "koa",
+    "api",
+    "listing"
+  ],
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "dependencies": {
+    "@koa/router": "^15.3.0",
+    "dotenv": "^17.2.3",
+    "koa": "^3.1.1",
+    "koa-bodyparser": "^4.4.1",
+    "mysql2": "^3.16.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/koa": "^3.0.1",
+    "@types/koa-bodyparser": "^4.3.13",
+    "@types/koa__router": "^12.0.5",
+    "@types/node": "^25.2.0",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.5",
+    "globals": "^17.3.0",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  }
+}
