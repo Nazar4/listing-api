@@ -5,12 +5,14 @@ import { PORT } from './common/index.js';
 import { createDatabaseConfig, initializeDatabase, closeDatabaseConnection } from './db/index.js';
 import { createHealthRouter } from './health/index.js';
 import { createErrorHandlerMiddleware } from './middleware/index.js';
+import { createRequestLoggerMiddleware } from './middleware/request-logger.middleware.js';
 import { createStatisticsRouter } from './statistics/index.js';
 
 function bootstrap(): void {
 	const app = new Koa();
 	const port = Number(process.env['PORT'] ?? PORT);
 
+	app.use(createRequestLoggerMiddleware());
 	app.use(createErrorHandlerMiddleware());
 	app.use(bodyParser());
 
